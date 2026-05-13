@@ -1,0 +1,34 @@
+# Porte Hobee — Deployment Guide
+
+## ⚠️ Vercel এ deploy করার আগে পড়ো
+
+এই project টা **TanStack Start + Cloudflare Workers** এর জন্য configured। সরাসরি Vercel এ drag-drop করলে 404 আসবে কারণ এটা একটা SSR app, static site না।
+
+## ✅ সবচেয়ে সহজ উপায় — Lovable এ Publish করো
+
+Lovable editor এ **Publish** button এ click করো। সব কাজ done। URL: `https://pathshala-creator.lovable.app`
+
+## 🚀 Vercel এ deploy করতে চাইলে
+
+1. এই zip extract করো
+2. `npm install` (অথবা `bun install`)
+3. Vercel CLI দিয়ে deploy:
+   ```bash
+   npm i -g vercel
+   vercel
+   ```
+4. Vercel automatically TanStack Start detect করবে এবং build করবে।
+5. Vercel Dashboard → Project → Settings → Environment Variables এ যোগ করো:
+   - `VITE_SUPABASE_URL` = `https://umiqoptspgbnbtnejhik.supabase.co`
+   - `VITE_SUPABASE_PUBLISHABLE_KEY` = (`.env` file এ আছে)
+   - `VITE_SUPABASE_PROJECT_ID` = `umiqoptspgbnbtnejhik`
+
+6. Vercel এ Build Command: `npm run build`, Output: auto-detect
+
+## 📦 Backend
+
+Backend (auth + database) Lovable Cloud (Supabase) এ চলছে। Vercel এ host করলেও backend Lovable Cloud এই থাকবে — শুধু frontend Vercel এ যাবে।
+
+## ❌ Drag-and-drop static deploy কাজ করবে না
+
+এই app SSR + server functions ব্যবহার করে। তাই zip drag করলে হবে না — `vercel` CLI বা GitHub integration দিয়ে deploy করতে হবে।
